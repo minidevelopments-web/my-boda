@@ -15,6 +15,8 @@
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
 
   --shell: 1120px;
+
+  --hero-photo: url("assets/couple-blur.jpg");
 }
 
 *,
@@ -262,6 +264,24 @@ h2 {
   border-bottom: 1px solid var(--line);
 }
 
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -3rem;
+  background:
+    linear-gradient(180deg, transparent 48%, var(--paper) 94%),
+    linear-gradient(
+      90deg,
+      var(--paper) 0%,
+      color-mix(in srgb, var(--paper) 84%, transparent) 46%,
+      color-mix(in srgb, var(--paper) 30%, transparent) 76%,
+      transparent 100%
+    ),
+    var(--hero-photo) center 45% / cover no-repeat;
+  filter: blur(9px);
+  pointer-events: none;
+}
+
 .hero::after {
   content: "&";
   position: absolute;
@@ -496,7 +516,29 @@ h2 {
 }
 
 .preview-inner {
+  position: relative;
+  isolation: isolate;
   padding: clamp(2rem, 5.5vw, 4.5rem) clamp(1.5rem, 5vw, 4.5rem) clamp(2rem, 5vw, 4rem);
+}
+
+.preview-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 80%;
+  z-index: -1;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--p-bg) 30%, transparent) 0%,
+      color-mix(in srgb, var(--p-bg) 38%, transparent) 58%,
+      var(--p-bg) 100%
+    ),
+    var(--hero-photo) center 45% / cover no-repeat;
+  filter: blur(8px);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
+  pointer-events: none;
 }
 
 .invite {
@@ -510,7 +552,8 @@ h2 {
   font-weight: 600;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--p-soft);
+  color: color-mix(in srgb, var(--p-fg) 78%, var(--p-bg));
+  opacity: 0.45;
 }
 
 .invite-names {
@@ -556,7 +599,7 @@ h2 {
   font-family: var(--p-head);
   font-style: italic;
   font-size: 1.15rem;
-  color: var(--p-soft);
+  color: color-mix(in srgb, var(--p-fg) 78%, var(--p-bg));
 }
 
 .invite-venue {
@@ -564,7 +607,7 @@ h2 {
   font-size: 0.68rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--p-soft);
+  color: color-mix(in srgb, var(--p-fg) 78%, var(--p-bg));
 }
 
 .countdown {
@@ -1340,6 +1383,12 @@ h2 {
 @media (max-width: 980px) {
   .hero::after {
     display: none;
+  }
+
+  .hero::before {
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--paper) 70%, transparent), var(--paper) 88%),
+      var(--hero-photo) center 38% / cover no-repeat;
   }
 
   .hero-foot {
